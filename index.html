@@ -1,0 +1,499 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="น้ำจิ้มแจ่วฮ้อนอภิรมย์ — น้ำจิ้มปิ้งย่างสูตรดั้งเดิม รสเข้มข้น หอมเครื่องเทศ ผลิตจากวัตถุดิบธรรมชาติ" />
+  <title>อภิรมย์ | น้ำจิ้มแจ่วฮ้อน — Apirom Jaew Hon Sauce</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --orange: #e8650a;
+      --dark-orange: #c4520a;
+      --cream: #fff8f0;
+      --dark: #1a1a1a;
+      --gray: #666;
+    }
+
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      color: var(--dark);
+      background: #fff;
+      line-height: 1.6;
+    }
+
+    /* ─── NAV ─── */
+    nav {
+      background: #fff;
+      border-bottom: 3px solid var(--orange);
+      padding: 0 5%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.08);
+    }
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+    .nav-logo img {
+      height: 48px;
+      object-fit: contain;
+    }
+    .nav-brand {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--orange);
+      line-height: 1.2;
+    }
+    .nav-brand span {
+      display: block;
+      font-size: 0.75rem;
+      font-weight: 400;
+      color: var(--gray);
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+    nav ul a {
+      text-decoration: none;
+      color: var(--dark);
+      font-size: 0.9rem;
+      font-weight: 500;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: var(--orange); }
+
+    /* ─── HERO ─── */
+    .hero {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      min-height: 560px;
+      background: var(--cream);
+    }
+    .hero-text {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 60px 8% 60px 10%;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      padding: 4px 12px;
+      border-radius: 20px;
+      margin-bottom: 16px;
+      width: fit-content;
+    }
+    .hero-text h1 {
+      font-size: 2.4rem;
+      line-height: 1.25;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .hero-text h1 span { color: var(--orange); }
+    .hero-sub {
+      font-size: 1.1rem;
+      color: var(--gray);
+      margin-bottom: 24px;
+    }
+    .hero-text p {
+      font-size: 1rem;
+      color: #444;
+      max-width: 420px;
+      margin-bottom: 32px;
+    }
+    .btn-primary {
+      display: inline-block;
+      background: var(--orange);
+      color: #fff;
+      padding: 12px 28px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: background 0.2s;
+      width: fit-content;
+    }
+    .btn-primary:hover { background: var(--dark-orange); }
+    .hero-img {
+      overflow: hidden;
+    }
+    .hero-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center;
+    }
+
+    /* ─── ABOUT ─── */
+    .about {
+      padding: 80px 10%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: center;
+    }
+    .about img {
+      width: 100%;
+      border-radius: 16px;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.12);
+    }
+    .about-text h2 {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+      color: var(--dark);
+    }
+    .about-text h2 span { color: var(--orange); }
+    .about-text p {
+      color: #555;
+      margin-bottom: 14px;
+      font-size: 1rem;
+    }
+    .features {
+      margin-top: 24px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+    .feature-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.9rem;
+      color: var(--dark);
+      font-weight: 500;
+    }
+    .feature-item::before {
+      content: '✓';
+      color: var(--orange);
+      font-weight: 900;
+      font-size: 1rem;
+    }
+
+    /* ─── PRODUCTS ─── */
+    .products {
+      background: var(--cream);
+      padding: 80px 10%;
+    }
+    .section-header {
+      text-align: center;
+      margin-bottom: 48px;
+    }
+    .section-header h2 {
+      font-size: 2rem;
+      color: var(--dark);
+      margin-bottom: 8px;
+    }
+    .section-header h2 span { color: var(--orange); }
+    .section-header p {
+      color: var(--gray);
+      font-size: 1rem;
+    }
+    .product-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 28px;
+    }
+    .product-card {
+      background: #fff;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.08);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.14);
+    }
+    .product-card img {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+    .product-info {
+      padding: 20px;
+    }
+    .product-info h3 {
+      font-size: 1.05rem;
+      margin-bottom: 6px;
+      color: var(--dark);
+    }
+    .product-info p {
+      font-size: 0.88rem;
+      color: var(--gray);
+      line-height: 1.5;
+    }
+    .product-tag {
+      display: inline-block;
+      margin-top: 10px;
+      background: var(--cream);
+      border: 1px solid var(--orange);
+      color: var(--orange);
+      font-size: 0.75rem;
+      padding: 3px 10px;
+      border-radius: 20px;
+      font-weight: 600;
+    }
+
+    /* ─── CTA BANNER ─── */
+    .cta-banner {
+      background: linear-gradient(135deg, var(--orange) 0%, var(--dark-orange) 100%);
+      color: #fff;
+      text-align: center;
+      padding: 64px 10%;
+    }
+    .cta-banner h2 {
+      font-size: 2rem;
+      margin-bottom: 12px;
+    }
+    .cta-banner p {
+      font-size: 1.1rem;
+      opacity: 0.9;
+      margin-bottom: 28px;
+    }
+    .btn-white {
+      display: inline-block;
+      background: #fff;
+      color: var(--orange);
+      padding: 12px 32px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: 700;
+      font-size: 1rem;
+      transition: opacity 0.2s;
+    }
+    .btn-white:hover { opacity: 0.9; }
+
+    /* ─── CONTACT ─── */
+    .contact {
+      padding: 80px 10%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 60px;
+      align-items: start;
+    }
+    .contact h2 {
+      font-size: 1.8rem;
+      margin-bottom: 16px;
+    }
+    .contact h2 span { color: var(--orange); }
+    .contact p { color: #555; margin-bottom: 24px; }
+    .contact-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .contact-icon {
+      width: 36px;
+      height: 36px;
+      background: var(--cream);
+      border: 1.5px solid var(--orange);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .contact-detail strong { display: block; font-size: 0.85rem; color: var(--gray); }
+    .contact-detail span { font-size: 0.95rem; color: var(--dark); font-weight: 500; }
+    .map-placeholder {
+      background: var(--cream);
+      border-radius: 16px;
+      height: 300px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: 2px dashed #ddd;
+      color: var(--gray);
+      font-size: 0.9rem;
+    }
+
+    /* ─── FOOTER ─── */
+    footer {
+      background: var(--dark);
+      color: #aaa;
+      text-align: center;
+      padding: 32px 10%;
+      font-size: 0.85rem;
+    }
+    footer strong { color: #fff; }
+    footer .footer-links {
+      margin-top: 8px;
+      display: flex;
+      gap: 20px;
+      justify-content: center;
+    }
+    footer .footer-links a {
+      color: #aaa;
+      text-decoration: none;
+      font-size: 0.8rem;
+      transition: color 0.2s;
+    }
+    footer .footer-links a:hover { color: var(--orange); }
+
+    /* ─── RESPONSIVE ─── */
+    @media (max-width: 768px) {
+      .hero { grid-template-columns: 1fr; }
+      .hero-img { height: 300px; }
+      .about, .contact { grid-template-columns: 1fr; }
+      .product-grid { grid-template-columns: 1fr 1fr; }
+      .hero-text h1 { font-size: 1.8rem; }
+      nav ul { display: none; }
+    }
+    @media (max-width: 480px) {
+      .product-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="nav-logo" href="#">
+    <img src="images/logo.jpg" alt="อภิรมย์ โลโก้" />
+    <div class="nav-brand">
+      อภิรมย์
+      <span>น้ำจิ้มแจ่วฮ้อน</span>
+    </div>
+  </a>
+  <ul>
+    <li><a href="#about">เกี่ยวกับเรา</a></li>
+    <li><a href="#products">สินค้า</a></li>
+    <li><a href="#contact">ติดต่อ</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-text">
+    <div class="hero-badge">น้ำจิ้มสูตรดั้งเดิม • ผลิตในไทย</div>
+    <h1>น้ำจิ้มแจ่วฮ้อน<br /><span>อภิรมย์</span></h1>
+    <p class="hero-sub">Apirom Jaew Hon Sauce</p>
+    <p>น้ำจิ้มปิ้งย่างสูตรต้นตำรับ ทำจากเครื่องเทศและวัตถุดิบธรรมชาติคัดสรร รสเข้มข้น หอมหวาน เผ็ดกำลังดี เหมาะสำหรับทุกเมนูปิ้งย่างและอาหารไทย</p>
+    <a class="btn-primary" href="#products">ดูสินค้าทั้งหมด</a>
+  </div>
+  <div class="hero-img">
+    <img src="images/product-hero.jpg" alt="น้ำจิ้มแจ่วฮ้อนอภิรมย์" />
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <img src="images/product-3.jpg" alt="น้ำจิ้มแจ่วฮ้อนอภิรมย์ ขวดเล็กและขวดใหญ่" />
+  <div class="about-text">
+    <h2>เกี่ยวกับ<span>อภิรมย์</span></h2>
+    <p>
+      แบรนด์อภิรมย์ ผู้ผลิตน้ำจิ้มแจ่วฮ้อนสูตรดั้งเดิมจากภาคอีสาน ด้วยประสบการณ์และความใส่ใจในทุกขั้นตอนการผลิต เราคัดสรรวัตถุดิบคุณภาพสูงและส่วนผสมจากธรรมชาติ ไม่มีสารกันบูดเกินมาตรฐาน
+    </p>
+    <p>
+      น้ำจิ้มแจ่วฮ้อนของเราผ่านการพัฒนาสูตรมาอย่างต่อเนื่อง เพื่อให้ได้รสชาติที่กลมกล่อม หอมเครื่องเทศ และเข้ากันได้ดีกับทุกเมนู ทั้งหมูย่าง ไก่ย่าง และอาหารทะเล
+    </p>
+    <div class="features">
+      <div class="feature-item">วัตถุดิบธรรมชาติ</div>
+      <div class="feature-item">สูตรต้นตำรับ</div>
+      <div class="feature-item">ผ่าน อย.</div>
+      <div class="feature-item">ผลิตในประเทศไทย</div>
+      <div class="feature-item">ไม่ใส่สีสังเคราะห์</div>
+      <div class="feature-item">เก็บได้นาน 12 เดือน</div>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCTS -->
+<section class="products" id="products">
+  <div class="section-header">
+    <h2>สินค้า<span>ของเรา</span></h2>
+    <p>น้ำจิ้มแจ่วฮ้อนอภิรมย์ มีให้เลือก 3 ขนาด เหมาะกับทุกโอกาส</p>
+  </div>
+  <div class="product-grid">
+    <div class="product-card">
+      <img src="images/product-hero.jpg" alt="น้ำจิ้มแจ่วฮ้อนอภิรมย์ แพ็ค 3 ขวด" />
+      <div class="product-info">
+        <h3>น้ำจิ้มแจ่วฮ้อนอภิรมย์ แพ็ค 3 ขวด</h3>
+        <p>เหมาะสำหรับงานปาร์ตี้ รวมญาติ หรือซื้อสต๊อกไว้ใช้ในครัวเรือน ประหยัดกว่า ซื้อแยก</p>
+        <span class="product-tag">APR-003 | Gift Set</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="images/product-3.jpg" alt="น้ำจิ้มแจ่วฮ้อนอภิรมย์ ขวดใหญ่ 460ml" />
+      <div class="product-info">
+        <h3>น้ำจิ้มแจ่วฮ้อน ขวดใหญ่ 460 ml</h3>
+        <p>ขนาดครอบครัว คุ้มค่า เหมาะสำหรับใช้บ่อย รสชาติเข้มข้นพอดี กลมกล่อมทุกคำ</p>
+        <span class="product-tag">APR-002 | 460 ml</span>
+      </div>
+    </div>
+    <div class="product-card">
+      <img src="images/product-2.jpg" alt="น้ำจิ้มแจ่วฮ้อนอภิรมย์ ขวดเล็ก 200ml" />
+      <div class="product-info">
+        <h3>น้ำจิ้มแจ่วฮ้อน ขวดเล็ก 200 ml</h3>
+        <p>ขนาดพกพา เหมาะสำหรับลองรสครั้งแรก หรือใช้เป็นของฝากน่ารักๆ ให้คนที่คุณรัก</p>
+        <span class="product-tag">APR-001 | 200 ml</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA BANNER -->
+<section class="cta-banner">
+  <h2>สั่งซื้อได้แล้ววันนี้</h2>
+  <p>พร้อมจัดส่งทั่วประเทศ ผ่าน Shopee และ Lazada</p>
+  <a class="btn-white" href="#contact">ติดต่อสอบถาม</a>
+</section>
+
+<!-- CONTACT -->
+<section class="contact" id="contact">
+  <div>
+    <h2>ติดต่อ<span>เรา</span></h2>
+    <p>สอบถามข้อมูลสินค้า การสั่งซื้อจำนวนมาก หรือสนใจเป็นตัวแทนจำหน่าย ติดต่อเราได้ที่</p>
+    <div class="contact-item">
+      <div class="contact-icon">📍</div>
+      <div class="contact-detail">
+        <strong>ที่อยู่</strong>
+        <span>ประเทศไทย</span>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">🛒</div>
+      <div class="contact-detail">
+        <strong>ช่องทางจำหน่าย</strong>
+        <span>Shopee · Lazada · TikTok Shop</span>
+      </div>
+    </div>
+    <div class="contact-item">
+      <div class="contact-icon">📄</div>
+      <div class="contact-detail">
+        <strong>ชื่อแบรนด์</strong>
+        <span>อภิรมย์ · Apirom Jaew Hon Sauce</span>
+      </div>
+    </div>
+  </div>
+  <div>
+    <img src="images/product-2.jpg" alt="น้ำจิ้มแจ่วฮ้อนอภิรมย์" style="width:100%;border-radius:16px;box-shadow:0 8px 30px rgba(0,0,0,0.12);" />
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <p><strong>อภิรมย์ | Apirom Jaew Hon Sauce</strong> — น้ำจิ้มแจ่วฮ้อนสูตรดั้งเดิม</p>
+  <p style="margin-top:6px;">&copy; 2026 Apirom. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
